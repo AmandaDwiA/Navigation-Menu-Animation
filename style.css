@@ -1,0 +1,134 @@
+/* Pengaturan Dasar */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Ganti warna latar belakang sesuai yang Anda inginkan (seperti di video) */
+    background: #13383d; 
+    font-family: sans-serif;
+}
+
+.navigation-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.navigation-menu ul li {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.navigation-menu ul li a {
+    position: relative; /* Penting untuk penempatan garis */
+    text-decoration: none;
+    font-size: 3em;
+    font-weight: 700;
+    color: #89a392; /* Warna teks default, ganti sesuai keinginan */
+    letter-spacing: 5px;
+    display: inline-block; /* Agar transisi warna bekerja pada teks */
+    padding: 5px 0;
+    transition: 0.5s ease; /* Transisi untuk warna teks saat hover */
+}
+
+/* ----------------------------------- */
+/* GARIS ANIMASI (Pseudo-Elemen ::before) */
+/* ----------------------------------- */
+
+.navigation-menu ul li a::before {
+    content: '';
+    position: absolute;
+    top: 50%; /* Posisikan garis di tengah */
+    left: -10px; /* Jarak garis dari teks */
+    width: 4px; /* Ketebalan garis */
+    height: 100%; /* Awalnya 100% untuk membuatnya terlihat, nanti kita kontrol dengan mask atau height 0 */
+    background: #00BCD4; /* Warna default (akan ditimpa oleh kelas unik) */
+    z-index: 1; 
+    /* Transisi untuk properti yang akan diubah saat hover (garis) */
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    
+    /* Gunakan scaleY untuk animasi dari tengah ke samping */
+    transform: translateY(-50%) translateX(300px); /* Garis tidak terlihat di awal */
+
+    /* Tambahkan bayangan ke garis untuk efek glow saat garisnya aktif */
+    box-shadow: none; /* Default: tidak ada shadow */
+}
+
+/* ----------------------------------- */
+/* WARNA UNIK UNTUK SETIAP ITEM */
+/* ----------------------------------- */
+
+/* HOME - Warna Biru */
+.home a::before { 
+    background: #00BCD4; 
+}
+.home a:hover {
+    color: #00BCD4;
+    text-shadow: 0 0 5px #00BCD4, 0 0 10px #00BCD4;
+}
+
+/* PROFILE - Warna Pink */
+.profile a::before { 
+    background: #E91E63; 
+}
+.profile a:hover {
+    color: #E91E63;
+    text-shadow: 0 0 5px #E91E63, 0 0 10px #E91E63;
+}
+
+/* SERVICE - Warna Kuning */
+.service a::before { 
+    background: #FFEB3B; 
+}
+.service a:hover {
+    color: #FFEB3B;
+    text-shadow: 0 0 5px #FFEB3B, 0 0 10px #FFEB3B;
+}
+
+/* TEAM - Warna Hijau */
+.team a::before { 
+    background: #4CAF50; 
+}
+.team a:hover {
+    color: #4CAF50;
+    text-shadow: 0 0 5px #4CAF50, 0 0 10px #4CAF50;
+}
+
+/* CONTACT - Warna Ungu */
+.contact a::before { 
+    background: #9C27B0; 
+}
+.contact a:hover {
+    color: #9C27B0;
+    text-shadow: 0 0 5px #9C27B0, 0 0 10px #9C27B0;
+}
+
+/* ----------------------------------- */
+/* EFEK HOVER */
+/* ----------------------------------- */
+
+.navigation-menu ul li a:hover::before {
+    /* Aktifkan garis: membuatnya terlihat dengan scaleY(1) */
+    transform: translateY(-50%) scaleY(1); 
+    /* Tambahkan bayangan pada garis saat hover untuk efek glow yang lebih kuat */
+    box-shadow: 0 0 5px var(--hover-color), 0 0 15px var(--hover-color);
+}
+
+/* (Catatan: Bayangan pada garis dapat diatur lebih spesifik di setiap kelas warna) */
+/* Contoh: Bayangan Garis untuk HOME */
+.home a:hover::before {
+    box-shadow: 0 0 5px #00BCD4, 0 0 15px #00BCD4;
+}
+.profile a:hover::before {
+    box-shadow: 0 0 5px #E91E63, 0 0 15px #E91E63;
+}
+.service a:hover::before {
+    box-shadow: 0 0 5px #FFEB3B, 0 0 15px #FFEB3B;
+}
+.team a:hover::before {
+    box-shadow: 0 0 5px #4CAF50, 0 0 15px #4CAF50;
+}
+.contact a:hover::before {
+    box-shadow: 0 0 5px #9C27B0, 0 0 15px #9C27B0;
+}
